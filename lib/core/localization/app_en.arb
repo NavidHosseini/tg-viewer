@@ -1,0 +1,129 @@
+{
+  "@@locale": "en",
+  "appTitle": "Serverless Telegram",
+  "searchHint": "Search",
+  "emptyChannelsTitle": "No channels yet",
+  "emptyChannelsBody": "Add a public Telegram channel to start reading.",
+  "searchEmpty": "No channels match your search.",
+  "addChannel": "Add channel",
+  "editChannel": "Edit channel",
+  "deleteChannel": "Delete",
+  "cancel": "Cancel",
+  "save": "Save",
+  "close": "Close",
+  "usernameLabel": "Username or link",
+  "usernameHint": "@telegram or https://t.me/telegram",
+  "normalizedAs": "Saved as @{username}",
+  "@normalizedAs": {
+    "placeholders": {
+      "username": {"type": "String"}
+    }
+  },
+  "invalidUsername": "Enter a public channel username or t.me link.",
+  "duplicateChannel": "This channel is already in your list.",
+  "subscribersCount": "{count} subscribers",
+  "@subscribersCount": {
+    "placeholders": {
+      "count": {"type": "String"}
+    }
+  },
+  "noMessages": "No messages yet",
+  "olderMessages": "Older messages",
+  "refresh": "Refresh",
+  "refreshAll": "Refresh all",
+  "markAsRead": "Mark as read",
+  "pin": "Pin",
+  "unpin": "Unpin",
+  "pinned": "Pinned",
+  "allChannels": "All",
+  "channelsSection": "Channels",
+  "settings": "Settings",
+  "theme": "Theme",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "language": "Language",
+  "languageEnglish": "English",
+  "languagePersian": "Persian",
+  "clearCache": "Clear cache",
+  "clearCacheTitle": "Clear cached content?",
+  "clearCacheBody": "Saved messages and downloaded images will be removed. Your channel list stays on this device.",
+  "clear": "Clear",
+  "storage": "On this device",
+  "storageSummary": "{channels} channels · {messages} messages · {cache} media",
+  "@storageSummary": {
+    "placeholders": {
+      "channels": {"type": "String"},
+      "messages": {"type": "String"},
+      "cache": {"type": "String"}
+    }
+  },
+  "about": "About",
+  "aboutBody": "A local reader for public Telegram channels. Channels, settings, and cached posts stay on this device. Reading posts needs an internet connection. No account and no bot token are required.",
+  "versionLabel": "Version {version}",
+  "@versionLabel": {
+    "placeholders": {
+      "version": {"type": "String"}
+    }
+  },
+  "licenses": "Open-source licenses",
+  "connection": "Connection",
+  "connectionAuto": "Automatic",
+  "connectionDirect": "Direct",
+  "connectionTranslate": "Translate proxy",
+  "connectionHelp": "Automatic opens the public preview directly, then uses an isolated translate proxy if that fails. Certificate checks stay on.",
+  "refreshInterval": "Refresh interval",
+  "refreshManual": "Manual only",
+  "refresh15": "15 minutes",
+  "refresh30": "30 minutes",
+  "refresh60": "1 hour",
+  "calendar": "Calendar",
+  "calendarAuto": "Match language",
+  "calendarJalali": "Jalali",
+  "calendarGregorian": "Gregorian",
+  "deleteTitle": "Remove this channel?",
+  "deleteBody": "{name} will be removed from this device.",
+  "@deleteBody": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "deleteMessages": "Also delete saved messages and downloaded media",
+  "offline": "You are offline. Showing saved posts.",
+  "networkError": "This channel could not be refreshed.",
+  "channelUnavailable": "This public channel is unavailable.",
+  "malformedPage": "The channel page could not be read.",
+  "genericError": "Something went wrong.",
+  "retry": "Try again",
+  "today": "Today",
+  "yesterday": "Yesterday",
+  "edited": "edited",
+  "forwardedFrom": "Forwarded from {name}",
+  "@forwardedFrom": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "voiceMessage": "Voice message",
+  "documentLabel": "File",
+  "pollLabel": "Poll",
+  "unsupportedMedia": "This attachment is not available in the public preview.",
+  "videoLabel": "Video",
+  "photoLabel": "Photo",
+  "albumLabel": "Album",
+  "imageFailed": "Image unavailable",
+  "noSelectionTitle": "Select a channel",
+  "noSelectionBody": "Choose a channel to read its public posts.",
+  "startupFailed": "Serverless Telegram could not start. Restart the app and try again.",
+  "replyLabel": "Reply",
+  "preview": "Preview",
+  "previewFailed": "Preview is unavailable. You can still save the channel.",
+  "loading": "Loading",
+  "fetchingPreview": "Looking up the channel…",
+  "openExternal": "Open",
+  "cacheCleared": "Cache cleared",
+  "channelSaved": "Channel saved",
+  "appearance": "Appearance",
+  "reading": "Reading",
+  "data": "Data"
+}
