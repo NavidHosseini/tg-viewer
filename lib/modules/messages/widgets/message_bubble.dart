@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/extensions/context_extensions.dart';
@@ -117,6 +118,22 @@ class MessageBubble extends StatelessWidget {
                   const SizedBox(height: 6),
                   Row(
                     children: [
+                      if (message.text.isNotEmpty)
+                        IconButton(
+                          tooltip: l10n.copyText,
+                          visualDensity: VisualDensity.compact,
+                          padding: EdgeInsets.zero,
+                          constraints: const BoxConstraints(
+                            minWidth: 32,
+                            minHeight: 32,
+                          ),
+                          onPressed: () => _copyPost(context, message.text),
+                          icon: Icon(
+                            Icons.copy,
+                            size: 16,
+                            color: palette.secondaryText,
+                          ),
+                        ),
                       if (message.views != null)
                         Text(
                           message.views!,
@@ -156,6 +173,14 @@ class MessageBubble extends StatelessWidget {
       ),
     );
   }
+}
+
+Future<void> _copyPost(BuildContext context, String text) async {
+  await Clipboard.setData(ClipboardData(text: text));
+  if (!context.mounted) return;
+  ScaffoldMessenger.of(
+    context,
+  ).showSnackBar(SnackBar(content: Text(context.l10n.copied)));
 }
 
 class _ServiceLine extends StatelessWidget {

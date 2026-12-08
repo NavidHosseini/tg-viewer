@@ -261,6 +261,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get photoLabel => 'Photo';
 
   @override
+  String get copyText => 'Copy text';
+
+  @override
+  String get copied => 'Copied';
+
+  @override
+  String get videoFailed => 'The video could not be played.';
+
+  @override
   String get albumLabel => 'Album';
 
   @override

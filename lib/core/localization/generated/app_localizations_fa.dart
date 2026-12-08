@@ -261,6 +261,15 @@ class AppLocalizationsFa extends AppLocalizations {
   String get photoLabel => 'عکس';
 
   @override
+  String get copyText => 'کپی متن';
+
+  @override
+  String get copied => 'کپی شد';
+
+  @override
+  String get videoFailed => 'ویدیو پخش نشد.';
+
+  @override
   String get albumLabel => 'آلبوم';
 
   @override

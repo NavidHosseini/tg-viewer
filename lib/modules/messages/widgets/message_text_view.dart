@@ -15,17 +15,21 @@ class MessageTextView extends StatelessWidget {
   Widget build(BuildContext context) {
     if (message.textRuns.isEmpty) {
       if (message.text.isEmpty) return const SizedBox.shrink();
-      return Text(
-        message.text,
-        style: AppTextStyles.message,
-        textDirection: directionForText(message.text),
+      return SelectionArea(
+        child: Text(
+          message.text,
+          style: AppTextStyles.message,
+          textDirection: directionForText(message.text),
+        ),
       );
     }
-    return Text.rich(
-      TextSpan(
-        children: [for (final run in message.textRuns) _span(context, run)],
+    return SelectionArea(
+      child: Text.rich(
+        TextSpan(
+          children: [for (final run in message.textRuns) _span(context, run)],
+        ),
+        textDirection: directionForText(message.text),
       ),
-      textDirection: directionForText(message.text),
     );
   }
 

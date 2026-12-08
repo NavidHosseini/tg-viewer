@@ -566,6 +566,24 @@ abstract class AppLocalizations {
   /// **'Photo'**
   String get photoLabel;
 
+  /// No description provided for @copyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy text'**
+  String get copyText;
+
+  /// No description provided for @copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get copied;
+
+  /// No description provided for @videoFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The video could not be played.'**
+  String get videoFailed;
+
   /// No description provided for @albumLabel.
   ///
   /// In en, this message translates to:

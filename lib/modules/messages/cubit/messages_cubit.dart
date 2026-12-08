@@ -71,6 +71,14 @@ class MessagesCubit extends Cubit<MessagesState> {
     }
   }
 
+  Future<void> rememberReading(int messageId) async {
+    final channel = state.channel;
+    if (channel == null || channel.readingMessageId == messageId) return;
+    final updated = channel.copyWith(readingMessageId: messageId);
+    await _channels.save(updated);
+    _emit(state.copyWith(channel: updated));
+  }
+
   Future<void> loadOlder() async {
     final username = state.username;
     if (username == null || state.isLoadingOlder || !state.hasMore) return;

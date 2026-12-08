@@ -10,6 +10,7 @@ class Channel {
     required this.lastMessageType,
     required this.lastMessageDate,
     required this.lastReadMessageId,
+    this.readingMessageId,
     required this.unreadCount,
     required this.isPinned,
     required this.sortOrder,
@@ -27,6 +28,7 @@ class Channel {
   final String lastMessageType;
   final DateTime? lastMessageDate;
   final int? lastReadMessageId;
+  final int? readingMessageId;
   final int unreadCount;
   final bool isPinned;
   final int sortOrder;
@@ -46,6 +48,7 @@ class Channel {
     String? lastMessageType,
     Object? lastMessageDate = _unset,
     Object? lastReadMessageId = _unset,
+    Object? readingMessageId = _unset,
     int? unreadCount,
     bool? isPinned,
     int? sortOrder,
@@ -71,6 +74,9 @@ class Channel {
       lastReadMessageId: lastReadMessageId == _unset
           ? this.lastReadMessageId
           : lastReadMessageId as int?,
+      readingMessageId: readingMessageId == _unset
+          ? this.readingMessageId
+          : readingMessageId as int?,
       unreadCount: unreadCount ?? this.unreadCount,
       isPinned: isPinned ?? this.isPinned,
       sortOrder: sortOrder ?? this.sortOrder,
@@ -91,6 +97,7 @@ class Channel {
       'lastMessageType': lastMessageType,
       'lastMessageDate': lastMessageDate?.toUtc().toIso8601String(),
       'lastReadMessageId': lastReadMessageId,
+      'readingMessageId': readingMessageId,
       'unreadCount': unreadCount,
       'isPinned': isPinned,
       'sortOrder': sortOrder,
@@ -111,6 +118,7 @@ class Channel {
       lastMessageType: json['lastMessageType'] as String? ?? 'text',
       lastMessageDate: _date(json['lastMessageDate']),
       lastReadMessageId: (json['lastReadMessageId'] as num?)?.toInt(),
+      readingMessageId: (json['readingMessageId'] as num?)?.toInt(),
       unreadCount: (json['unreadCount'] as num?)?.toInt() ?? 0,
       isPinned: json['isPinned'] as bool? ?? false,
       sortOrder: (json['sortOrder'] as num?)?.toInt() ?? 0,

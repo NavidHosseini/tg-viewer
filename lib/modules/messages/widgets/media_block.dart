@@ -3,11 +3,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/extensions/context_extensions.dart';
 import '../../../core/theme/app_text_styles.dart';
-import '../../../core/utils/external_link.dart';
 import '../../../data/models/channel_message.dart';
 import '../../../services/cache/media_store.dart';
 import '../../../widgets/cached_image.dart';
 import 'image_viewer.dart';
+import 'video_viewer.dart';
 
 class MediaBlock extends StatelessWidget {
   const MediaBlock({super.key, required this.message});
@@ -73,8 +73,17 @@ class _VideoPreview extends StatelessWidget {
     final l10n = context.l10n;
     final palette = context.palette;
     final key = item.localPath;
+    final url = item.url;
     return GestureDetector(
-      onTap: () => openHttps(item.url),
+      onTap: url == null || url.isEmpty
+          ? null
+          : () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => VideoViewer(url: url),
+                ),
+              );
+            },
       child: AspectRatio(
         aspectRatio: 16 / 9,
         child: Stack(

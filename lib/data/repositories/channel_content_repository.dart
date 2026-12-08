@@ -221,21 +221,22 @@ class ChannelContentRepository {
     required String? avatarUrl,
     required bool markRead,
   }) async {
+    final current = await _channels.find(channel.username) ?? channel;
     final latest = stored.isEmpty ? null : stored.last;
     final preview = latest == null
-        ? channel.lastMessage
+        ? current.lastMessage
         : latest.text.replaceAll(RegExp(r'\s+'), ' ').trim();
     final avatar = await _media.cacheUrl(avatarUrl);
     final newest = newestMessageId(stored);
-    final lastRead = markRead ? newest : channel.lastReadMessageId;
-    final updated = channel.copyWith(
-      title: title.isEmpty ? channel.title : title,
+    final lastRead = markRead ? newest : current.lastReadMessageId;
+    final updated = current.copyWith(
+      title: title.isEmpty ? current.title : title,
       description: description,
-      subscriberCount: subscribers ?? channel.subscriberCount,
-      avatarPath: avatar ?? channel.avatarPath,
+      subscriberCount: subscribers ?? current.subscriberCount,
+      avatarPath: avatar ?? current.avatarPath,
       lastMessage: preview,
-      lastMessageType: latest?.mediaType ?? channel.lastMessageType,
-      lastMessageDate: latest?.date ?? channel.lastMessageDate,
+      lastMessageType: latest?.mediaType ?? current.lastMessageType,
+      lastMessageDate: latest?.date ?? current.lastMessageDate,
       lastReadMessageId: lastRead,
       unreadCount: markRead ? 0 : unreadCountFor(stored, lastRead),
       updatedAt: DateTime.now().toUtc(),

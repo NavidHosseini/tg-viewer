@@ -41,6 +41,7 @@ void main() {
         lastMessageType: 'text',
         lastMessageDate: now,
         lastReadMessageId: 4,
+        readingMessageId: 5,
         unreadCount: 1,
         isPinned: true,
         sortOrder: 2,
@@ -79,7 +80,9 @@ void main() {
     final reopenedMessages = HiveMessageStore(
       await Hive.openBox<String>('messages_test'),
     );
-    expect((await reopenedChannels.find('telegram'))?.title, 'Telegram');
+    final stored = await reopenedChannels.find('telegram');
+    expect(stored?.title, 'Telegram');
+    expect(stored?.readingMessageId, 5);
     expect(
       (await reopenedMessages.readChannel('telegram')).single.text,
       'Hello',
