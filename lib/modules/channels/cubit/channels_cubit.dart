@@ -11,6 +11,7 @@ import '../../../data/repositories/channel_repository.dart';
 import '../../../data/repositories/message_repository.dart';
 import '../../../data/repositories/settings_repository.dart';
 import '../channel_ordering.dart';
+import '../default_channels.dart';
 import 'channels_state.dart';
 
 class ChannelsCubit extends Cubit<ChannelsState> {
@@ -31,11 +32,42 @@ class ChannelsCubit extends Cubit<ChannelsState> {
   final SettingsRepository _settings;
 
   Future<void> load() async {
+    await _seedDefaultChannels();
     final items = await _channels.getAll();
     _emit(
       state.copyWith(channels: items, isLoading: false, error: UiError.none),
     );
     await refreshStale();
+  }
+
+  Future<void> _seedDefaultChannels() async {
+    final existing = await _channels.getAll();
+    final names = existing.map((channel) => channel.username).toSet();
+    var order = await _channels.nextSortOrder();
+    final now = DateTime.now().toUtc();
+    for (final username in defaultChannelUsernames) {
+      if (names.contains(username)) continue;
+      await _channels.add(
+        Channel(
+          id: username,
+          username: username,
+          title: username,
+          description: '',
+          avatarPath: null,
+          subscriberCount: null,
+          lastMessage: '',
+          lastMessageType: 'text',
+          lastMessageDate: null,
+          lastReadMessageId: null,
+          unreadCount: 0,
+          isPinned: false,
+          sortOrder: order,
+          createdAt: now,
+          updatedAt: now,
+        ),
+      );
+      order += 1;
+    }
   }
 
   Future<void> reload() async {
